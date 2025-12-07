@@ -1,10 +1,6 @@
 server:
   port: 8081 # Must be different from Main App (8080)
 
-
-
-
-
 spring:
   application:
     name: trainer-workload-service
@@ -14,6 +10,10 @@ spring:
       uri: mongodb://localhost:27017/workload-db
       # If you strictly need "In-Memory" only for testing/assignment:
       # You might need the 'de.flapdoodle.embed.mongo' dependency in pom.xml
+  activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
 
 eureka:
   client:
