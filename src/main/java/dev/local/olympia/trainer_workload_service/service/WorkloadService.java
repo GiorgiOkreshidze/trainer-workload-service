@@ -19,17 +19,14 @@ public class WorkloadService {
     public void updateWorkload(WorkloadRequest request) {
         log.info("Updating workload for trainer: {}", request.getUsername());
 
-        // 1. Fetch existing record or create new
         TrainerWorkload workload = repository.findById(request.getUsername())
                 .orElse(new TrainerWorkload());
 
-        // 2. Update basic info
         workload.setUsername(request.getUsername());
         workload.setFirstName(request.getFirstName());
         workload.setLastName(request.getLastName());
         workload.setActive(request.getIsActive());
 
-        // 3. Navigate to the correct Year
         int year = request.getTrainingDate().getYear();
         int month = request.getTrainingDate().getMonthValue();
 
@@ -42,7 +39,6 @@ public class WorkloadService {
                     return newYear;
                 });
 
-        // 4. Navigate to the correct Month
         MonthlySummary monthSummary = yearSummary.getMonths().stream()
                 .filter(m -> m.getMonth() == month)
                 .findFirst()
@@ -52,16 +48,14 @@ public class WorkloadService {
                     return newMonth;
                 });
 
-        // 5. Calculate Duration
         long currentDuration = monthSummary.getTrainingSummaryDuration();
         if ("ADD".equalsIgnoreCase(request.getActionType())) {
             monthSummary.setTrainingSummaryDuration(currentDuration + request.getTrainingDuration());
         } else if ("DELETE".equalsIgnoreCase(request.getActionType())) {
             long newDuration = currentDuration - request.getTrainingDuration();
-            monthSummary.setTrainingSummaryDuration(Math.max(0, newDuration)); // Ensure no negative time
+            monthSummary.setTrainingSummaryDuration(Math.max(0, newDuration));
         }
 
-        // 6. Save
         repository.save(workload);
     }
 

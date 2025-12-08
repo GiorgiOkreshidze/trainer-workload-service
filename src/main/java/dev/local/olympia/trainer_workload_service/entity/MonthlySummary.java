@@ -4,7 +4,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsConstructor // <--- Important for Spring Data
+@NoArgsConstructor
 public class MonthlySummary {
     private int month;
     private long trainingSummaryDuration;

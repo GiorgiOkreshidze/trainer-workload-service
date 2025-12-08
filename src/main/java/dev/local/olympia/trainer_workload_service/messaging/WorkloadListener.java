@@ -4,6 +4,7 @@ import dev.local.olympia.trainer_workload_service.dto.WorkloadRequest;
 import dev.local.olympia.trainer_workload_service.service.WorkloadService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Component;
 
@@ -19,13 +20,16 @@ public class WorkloadListener {
         log.info("Received workload update for: {}", request.getUsername());
 
         if (request.getTrainingDuration() <= 0) {
-            // This throws an exception to trigger DLQ (See Step 6)
             throw new IllegalArgumentException("Invalid duration");
         }
 
-        // Call your internal business logic
-        workloadService.updateWorkload(
-                request
-        );
+        try {
+            log.info("Received ActiveMQ event for trainer: {}", request.getUsername());
+            workloadService.updateWorkload(request);
+        } catch (Exception e) {
+            log.error("Error processing workload event", e);
+        } finally {
+            MDC.clear();
+        }
     }
 }

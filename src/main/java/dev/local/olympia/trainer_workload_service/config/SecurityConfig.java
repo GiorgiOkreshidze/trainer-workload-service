@@ -15,7 +15,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/workload/**").permitAll() // Allow for internal testing, later add .authenticated()
+                        .requestMatchers("/workload/**").permitAll()
                         .anyRequest().authenticated()
                 );
         return http.build();

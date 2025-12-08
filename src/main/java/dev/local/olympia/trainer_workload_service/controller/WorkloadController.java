@@ -22,7 +22,6 @@ public class WorkloadController {
             @RequestBody WorkloadRequest request,
             @RequestHeader(value = "X-Transaction-Id", required = false) String transactionId) {
 
-        // Put Transaction ID into MDC for logging
         if (transactionId != null) {
             MDC.put("transactionId", transactionId);
         }
@@ -31,7 +30,6 @@ public class WorkloadController {
 
         service.updateWorkload(request);
 
-        // Clear MDC after processing to prevent memory leaks/pollution
         MDC.clear();
 
         return ResponseEntity.ok().build();

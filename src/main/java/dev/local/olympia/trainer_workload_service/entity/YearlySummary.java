@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Data
-@NoArgsConstructor // <--- Important for Spring Data
+@NoArgsConstructor
 public class YearlySummary {
     private int year;
     private List<MonthlySummary> months = new ArrayList<>();
